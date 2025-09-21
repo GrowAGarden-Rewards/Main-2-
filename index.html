@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAB REWARD!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #1c0f03 0%, #080402 100%);
+      font-family: 'Press Start 2P', cursive;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #00ff88;
+      font-size: 16px;
+      text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa, 0 0 40px #008855;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    .main {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .panel {
+      background: rgba(20, 10, 5, 0.95);
+      border: 3px solid #ffcc33;
+      border-radius: 12px;
+      padding: 18px;
+      width: 290px;
+      box-shadow: 0 0 25px #ffcc33, inset 0 0 10px #000;
+      display: flex;
+      flex-direction: column;
+      max-height: 500px;
+    }
+
+    .title {
+      font-size: 13px;
+      color: #ffd700;
+      margin-bottom: 12px;
+      text-shadow: 0 0 8px #ffea75;
+    }
+
+    /* ✅ FIXED: rewards now display as a clean grid */
+    .rewards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .reward {
+      background: #120802;
+      padding: 8px;
+      border: 2px solid #c09040;
+      border-radius: 8px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reward:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #ffd700;
+    }
+
+    .reward img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    .reward-name {
+      margin-top: 6px;
+      font-size: 9px;
+      color: #fff;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .claim-btn {
+      display: block;
+      width: 100%;
+      font-size: 11px;
+      padding: 10px;
+      margin-top: 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ffcc00, #ffaa00);
+      color: #000;
+      font-weight: bold;
+      text-shadow: 0 0 4px #fff;
+      box-shadow: 0 0 15px #fff8, 0 0 25px #ffaa33;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .claim-btn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(90deg, #ffee55, #ffbb22);
+    }
+
+    .log-title {
+      font-size: 12px;
+      color: #00ff88;
+      margin-bottom: 12px;
+      text-shadow: 0 0 8px #00ffaa;
+    }
+
+    .log-box {
+      background: #0c0c0c;
+      border: 2px solid #444;
+      border-radius: 6px;
+      padding: 6px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      font-size: 11px;
+      text-align: left;
+      box-shadow: inset 0 0 12px #000;
+    }
+
+    .log-entry {
+      color: #00ffcc;
+      margin-bottom: 6px;
+      text-shadow: 1px 1px black;
+      border-bottom: 1px dotted #333;
+      padding-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h1>STEAL A BRAINROT</h1>
+  <p>CLAIM YOUR REWARDS NOW! Over 5K people have joined the giveaways!</p>
+
+  <div class="main">
+    <!-- LEFT PANEL: FIXED GIVEAWAY REWARDS -->
+    <div class="panel">
+      <div class="title">GIVEAWAY REWARDS</div>
+      <div class="rewards">
+        <div class="reward">
+          <img src="images (43).jpeg" alt="Mimic Octopus">
+          <div class="reward-name">Garama mandudung</div>
+        </div>
+        <div class="reward">
+          <img src="images (40).jpeg" alt="Kitsune">
+          <div class="reward-name">Dragon cannelloni</div>
+        </div>
+        <div class="reward">
+          <img src="2025091909455752.jpg" alt="Raccoon">
+          <div class="reward-name">La Supreme Combinasion</div>
+        </div>
+                <div class="reward">
+          <img src="images (44).jpeg" alt="Raccoon">
+          <div class="reward-name">Spaghetti tualeti</div>
+        </div>
+      </div>
+      <button class="claim-btn" id="claimBtn">CLAIM REWARD</button>
+    </div>
+    <!-- RIGHT PANEL: LIVE CLAIMERS (unchanged) -->
+    <div class="panel">
+      <div class="log-title">⚡ LIVE CLAIMERS ⚡</div>
+      <div class="log-box" id="logBox"></div>
+    </div>
+    
+  </div>
+</body>
+</html>
